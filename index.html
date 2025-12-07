@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chilakapati N.S.S. Portfolio</title>
+    
+    <!-- Tailwind CSS (No installation needed) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons (No installation needed) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Glass Styles -->
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            border-radius: 24px;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Floating Background Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: rgba(216, 180, 254, 0.4); }
+        .orb-2 { bottom: -10%; right: -10%; width: 50vw; height: 50vw; background: rgba(165, 243, 252, 0.4); }
+        .orb-3 { top: 40%; left: 30%; width: 30vw; height: 30vw; background: rgba(253, 164, 175, 0.3); }
+
+        /* Utilities */
+        .gradient-text {
+            background: linear-gradient(to right, #9333ea, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Spacing for Scrolling Layout */
+        section {
+            scroll-margin-top: 100px; /* Offsets scroll so nav doesn't hide title */
+            margin-bottom: 80px;      /* Space between sections */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden min-h-screen">
+
+    <!-- Background Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-4 py-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-nav rounded-full px-6 py-3 flex justify-between items-center">
+                <span class="text-xl font-bold gradient-text cursor-pointer" onclick="scrollToSection('home')">
+                    CHNSS.
+                </span>
+                
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center gap-1">
+                    <button onclick="scrollToSection('home')" class="px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-purple-600 hover:bg-white/50 transition-all">Home</button>
+                    <button onclick="scrollToSection('about')" class="px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-purple-600 hover:bg-white/50 transition-all">About</button>
+                    <button onclick="scrollToSection('skills')" class="px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-purple-600 hover:bg-white/50 transition-all">Skills</button>
+                    <button onclick="scrollToSection('experience')" class="px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-purple-600 hover:bg-white/50 transition-all">Experience</button>
+                    <button onclick="scrollToSection('projects')" class="px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-purple-600 hover:bg-white/50 transition-all">Projects</button>
+                    <button onclick="scrollToSection('certifications')" class="px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-purple-600 hover:bg-white/50 transition-all">Certifications</button>
+                    <button onclick="scrollToSection('contact')" class="px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-purple-600 hover:bg-white/50 transition-all">Contact</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-slate-600" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-4 right-4 glass-nav rounded-3xl p-4 flex-col gap-2">
+            <button onclick="scrollToSection('home'); toggleMobileMenu()" class="text-left px-4 py-3 rounded-xl hover:bg-white/50">Home</button>
+            <button onclick="scrollToSection('about'); toggleMobileMenu()" class="text-left px-4 py-3 rounded-xl hover:bg-white/50">About</button>
+            <button onclick="scrollToSection('skills'); toggleMobileMenu()" class="text-left px-4 py-3 rounded-xl hover:bg-white/50">Skills</button>
+            <button onclick="scrollToSection('experience'); toggleMobileMenu()" class="text-left px-4 py-3 rounded-xl hover:bg-white/50">Experience</button>
+            <button onclick="scrollToSection('projects'); toggleMobileMenu()" class="text-left px-4 py-3 rounded-xl hover:bg-white/50">Projects</button>
+            <button onclick="scrollToSection('contact'); toggleMobileMenu()" class="text-left px-4 py-3 rounded-xl hover:bg-white/50">Contact</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-20 px-4 sm:px-6 max-w-7xl mx-auto min-h-screen">
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="min-h-[80vh] flex flex-col md:flex-row items-center justify-between gap-12">
+            <div class="flex-1 space-y-8 text-center md:text-left">
+                <div class="inline-block px-4 py-2 rounded-full glass-card text-purple-600 font-medium">
+                    👋 Welcome to my portfolio
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-slate-800">
+                    Hello, I'm <br />
+                    <span class="gradient-text">Chilakapati Narasimha Shruti Sagar</span>
+                </h1>
+                <p class="text-xl text-slate-600 leading-relaxed max-w-xl mx-auto md:mx-0">
+                    Transforming ideas into intelligent solutions through cutting-edge AI/ML technologies.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <!-- GitHub -->
+                    <a href="https://github.com/ChnssA" target="_blank" class="p-4 rounded-full glass-card hover:scale-110 transition-transform"><i data-lucide="github" class="w-6 h-6"></i></a>
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com/in/chnss" target="_blank" class="p-4 rounded-full glass-card hover:scale-110 transition-transform text-blue-600"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/_c_h_n_s_s_/" target="_blank" class="p-4 rounded-full glass-card hover:scale-110 transition-transform text-pink-600"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                    <!-- Telegram -->
+                    <a href="https://t.me/@Sagarns" target="_blank" class="p-4 rounded-full glass-card hover:scale-110 transition-transform text-cyan-500"><i data-lucide="send" class="w-6 h-6"></i></a>
+                </div>
+            </div>
+            <div class="flex-1 flex justify-center md:justify-end relative">
+                <div class="relative w-80 h-96">
+                    <div class="absolute inset-0 glass-card rounded-[2rem] transform rotate-3 hover:rotate-0 transition-all duration-500 flex items-center justify-center overflow-hidden z-10">
+                        <!-- USER IMAGE HERE -->
+                        <img src="./profile.jpg" alt="Profile" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                        <div class="hidden text-center p-6">
+                            <div class="text-6xl mb-4">👨‍💻</div>
+                            <p class="text-slate-500 text-sm">Put "profile.jpg" in the folder!</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Decor Elements -->
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-cyan-400/30 rounded-full blur-xl animate-bounce delay-100"></div>
+                    <div class="absolute -bottom-5 -left-10 w-32 h-32 bg-purple-400/30 rounded-full blur-xl animate-bounce delay-300"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="glass-card p-8 md:p-12">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="flex-1">
+                        <h2 class="text-3xl font-bold mb-6 text-slate-800">About Me</h2>
+                        <p class="text-slate-600 leading-loose text-lg mb-6">
+                            Highly motivated B.Tech graduate in Computer Science specializing in AI and Machine Learning. Proven track record in developing innovative solutions for real-time detection systems and process automation. Strong foundation in Data Structures, Algorithms, and Python, with hands-on experience in RPA and deep learning projects.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-white/40 border border-white/50">
+                                <i data-lucide="book-open" class="text-purple-600 mb-2"></i>
+                                <h3 class="font-bold text-slate-800">M. Tech in AI-ML</h3>
+                                <p class="text-sm text-slate-500">Amrita Vishwa Vidyapeetham</p>
+                                <p class="text-xs text-cyan-600 font-medium mt-1">2025 - 2027</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/40 border border-white/50">
+                                <i data-lucide="book-open" class="text-purple-600 mb-2"></i>
+                                <h3 class="font-bold text-slate-800">B. Tech in CSE</h3>
+                                <p class="text-sm text-slate-500">Vel Tech Rangarajan Dr. Sagunthala R&D</p>
+                                <p class="text-xs text-cyan-600 font-medium mt-1">CGPA: 9.51</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="w-full md:w-1/3 grid gap-4">
+                        <div class="bg-gradient-to-br from-purple-500 to-indigo-600 p-6 rounded-3xl text-white shadow-lg transform hover:-translate-y-1 transition-transform">
+                          <h3 class="text-4xl font-bold mb-1">2+</h3>
+                          <p class="text-purple-100">Internships</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-cyan-400 to-blue-500 p-6 rounded-3xl text-white shadow-lg transform hover:-translate-y-1 transition-transform">
+                          <h3 class="text-4xl font-bold mb-1">5+</h3>
+                          <p class="text-cyan-100">Projects</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-pink-400 to-rose-500 p-6 rounded-3xl text-white shadow-lg transform hover:-translate-y-1 transition-transform">
+                          <h3 class="text-4xl font-bold mb-1">7+</h3>
+                          <p class="text-pink-100">Certifications</p>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">Technical Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-container">
+                <!-- Skills injected by JS -->
+            </div>
+        </section>
+
+        <!-- EXPERIENCE SECTION -->
+        <section id="experience">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">Internships</h2>
+            <div class="space-y-6">
+                <div class="glass-card p-8">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-2xl font-bold text-slate-800">AI-ML Virtual Intern</h3>
+                        <span class="px-3 py-1 bg-white/50 rounded-full text-sm font-bold text-slate-600">Mar 2022 - May 2022</span>
+                    </div>
+                    <p class="text-purple-600 font-medium mb-4">AICTE</p>
+                    <p class="text-slate-600">Accumulated extensive AI-ML knowledge through 20+ hours of coursework. Conducted independent research generating perceptive findings for process enhancement. Enhanced proficiency in Machine Learning Algorithms.</p>
+                </div>
+                <div class="glass-card p-8">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-2xl font-bold text-slate-800">RPA Virtual Intern</h3>
+                        <span class="px-3 py-1 bg-white/50 rounded-full text-sm font-bold text-slate-600">Oct 2021 - Dec 2021</span>
+                    </div>
+                    <p class="text-purple-600 font-medium mb-4">Robotic Process Automation</p>
+                    <p class="text-slate-600">Acquired in-depth RPA knowledge through 18+ hours of coursework. Collaborated with a team of 5 to expand automation techniques and explored process data driving improvement.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">Featured Projects</h2>
+            <div class="grid md:grid-cols-2 gap-8" id="projects-container">
+                <!-- Projects injected by JS -->
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS SECTION -->
+        <section id="certifications">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">Certifications</h2>
+            <div class="space-y-6" id="certs-container">
+                <!-- Certs injected by JS -->
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <div class="glass-card p-8 md:p-16 text-center max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-slate-800 mb-6">Let's Work Together</h2>
+                <p class="text-lg text-slate-600 mb-8">I'm always open to discussing product design work or partnership opportunities.</p>
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <a href="mailto:chnssaimldev@gmail.com" class="px-8 py-4 bg-white rounded-2xl shadow-lg text-slate-700 font-medium flex items-center justify-center gap-2">
+                        <i data-lucide="mail" class="text-purple-500"></i> chnssaimldev@gmail.com
+                    </a>
+                    <a href="tel:+918686441896" class="px-8 py-4 bg-white rounded-2xl shadow-lg text-slate-700 font-medium flex items-center justify-center gap-2">
+                        <i data-lucide="phone" class="text-cyan-500"></i> +91 8686441896
+                    </a>
+                </div>
+                
+                <div class="flex justify-center gap-6 mt-8">
+                    <a href="https://linkedin.com/in/chnss" target="_blank" class="text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="linkedin" class="w-8 h-8"></i></a>
+                    <a href="https://github.com/ChnssA" target="_blank" class="text-slate-400 hover:text-black transition-colors"><i data-lucide="github" class="w-8 h-8"></i></a>
+                    <a href="https://www.instagram.com/_c_h_n_s_s_/" target="_blank" class="text-slate-400 hover:text-pink-600 transition-colors"><i data-lucide="instagram" class="w-8 h-8"></i></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-slate-500 text-sm pb-8">
+        <p>© 2025 Chilakapati Narasimha Shruti Sagar. Built with Glassmorphism.</p>
+    </footer>
+
+    <!-- LOGIC SCRIPT -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // 1. DYNAMIC DATA POPULATION
+        const skills = [
+            { category: "Core & Algorithms", icon: "layers", items: ["Data Structures", "Algorithms", "Problem Solving"], color: "bg-pink-500" },
+            { category: "AI & ML", icon: "brain", items: ["Deep Learning", "Neural Networks", "Computer Vision", "MTCNN", "Decision Trees", "RPA"], color: "bg-purple-500" },
+            { category: "Languages", icon: "terminal", items: ["Python", "Java", "C", "SQL"], color: "bg-cyan-500" },
+            { category: "Web Tech", icon: "globe", items: ["HTML", "CSS", "JS", "Bootstrap", "MERN"], color: "bg-emerald-500" },
+            { category: "Tools", icon: "cpu", items: ["Git", "VS Code", "Docker", "Filestack API"], color: "bg-orange-500" }
+        ];
+
+        const projects = [
+            { title: "Indian Men's Attire Recommendation", desc: "Supervised ML system recommending attire based on occasion using Decision Trees.", tags: ["ML", "Python"] },
+            { title: "Real-Time Criminal Identification", desc: "Facial recognition system using MTCNN architecture for high accuracy detection.", tags: ["Deep Learning", "Computer Vision"] },
+            { title: "Medicinal Plant Identification", desc: "API to identify medicinal plant varieties using image processing techniques.", tags: ["Image Processing", "Spyder"] },
+            { title: "Face Mask Detection System", desc: "Real-time application to minimize virus spread risk. Integrated Filestack API.", tags: ["Computer Vision", "Real-time"] },
+            { title: "Criminal Activity Detection", desc: "Analyzing real-time CCTV footage to detect criminal activities.", tags: ["Video Analytics", "Security"] }
+        ];
+
+        const certs = [
+            { title: "JAVA Certification Course", issuer: "Programming Hub", year: "Jan 2024" },
+            { title: "C Programming", issuer: "Programming Hub", year: "Nov 2023" },
+            { title: "NPTEL Social Networks", issuer: "IIT Madras", year: "Apr 2023" },
+            { title: "CCNAv7: Introduction to Networks", issuer: "Cisco", year: "Jun 2022" },
+            { title: "Introduction to Packet Tracer", issuer: "Cisco", year: "Jun 2022" },
+            { title: "CLA: Programming Essentials in C", issuer: "Cisco", year: "Sept 2021" },
+            { title: "GFG Nation Skillup", issuer: "GeeksforGeeks", year: "2021" }
+        ];
+
+        // Render Skills
+        const skillsContainer = document.getElementById('skills-container');
+        skills.forEach(skill => {
+            skillsContainer.innerHTML += `
+                <div class="glass-card p-6 hover:shadow-lg transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl ${skill.color} flex items-center justify-center text-white mb-6 shadow-md">
+                        <i data-lucide="${skill.icon}"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">${skill.category}</h3>
+                    <div class="flex flex-wrap gap-2">
+                        ${skill.items.map(item => `<span class="px-3 py-1 text-sm bg-white/50 border border-white/60 rounded-lg text-slate-600">${item}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+        });
+
+        // Render Projects
+        const projectsContainer = document.getElementById('projects-container');
+        projects.forEach(project => {
+            projectsContainer.innerHTML += `
+                <div class="glass-card p-8 flex flex-col hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="p-3 bg-cyan-100 rounded-2xl text-cyan-600"><i data-lucide="code-2"></i></div>
+                        <a href="https://github.com/ChnssA" target="_blank" class="p-2 rounded-full hover:bg-slate-100"><i data-lucide="external-link" class="w-5 h-5 text-slate-400"></i></a>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">${project.title}</h3>
+                    <p class="text-slate-600 mb-6 flex-grow">${project.desc}</p>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-200/50">
+                        ${project.tags.map(tag => `<span class="text-xs font-semibold text-purple-500 bg-purple-50 px-2 py-1 rounded">#${tag}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+        });
+
+        // Render Certs
+        const certsContainer = document.getElementById('certs-container');
+        certs.forEach(cert => {
+            certsContainer.innerHTML += `
+                <div class="glass-card p-6 flex justify-between items-center hover:scale-[1.02] transition-transform border-l-4 border-l-purple-500">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg">${cert.title}</h3>
+                        <p class="text-sm text-slate-500">${cert.issuer}</p>
+                    </div>
+                    <span class="text-xs font-bold text-cyan-600 uppercase tracking-wider">${cert.year}</span>
+                </div>
+            `;
+        });
+
+        // Re-run icons after dynamic content
+        lucide.createIcons();
+
+        // 2. SCROLL NAVIGATION LOGIC
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if(element) {
+                // Smooth scroll to the element
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+    </script>
+</body>
+</html>
